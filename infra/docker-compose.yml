@@ -11,5 +11,16 @@ services:
     volumes:
       - switchly-db-data:/var/lib/postgresql/data
 
+  api:
+    image: aasthabatra28/switchly-api:latest
+    container_name: switchly-api
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/switchly
+    ports:
+      - "8081:8080"
+    depends_on:
+      - postgres
+    restart: on-failure
+
 volumes:
   switchly-db-data:
